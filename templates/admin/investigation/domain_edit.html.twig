@@ -8,6 +8,14 @@
 
     {{ include('_components/form.html.twig', {form: editForm}) }}
 
+    <div class="mt-4 pt-4 border-top">
+        <h3>Danger Zone</h3>
+        <form method="post" action="{{ path('investigation_domain_delete', {host: domain.host}) }}" onsubmit="return confirm('Are you sure you want to delete this domain? This action cannot be undone.')">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ domain.id) }}">
+            <button type="submit" class="btn btn-danger">Delete Domain</button>
+        </form>
+    </div>
+
     <h2>DNS records</h2>
 
     <table>

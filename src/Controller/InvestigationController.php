@@ -72,4 +72,18 @@ class InvestigationController extends AbstractController
             'domain' => $domain,
         ]);
     }
+
+    #[Route('/domain/delete/{host}', name: 'domain_delete', methods: ['POST'])]
+    public function domain_delete(Domain $domain, Request $request, EntityManagerInterface $em): Response
+    {
+        if ($this->isCsrfTokenValid('delete'.$domain->getId(), $request->request->get('_token'))) {
+            $em->remove($domain);
+            $em->flush();
+            $this->addFlash('success', 'Domain has been successfully deleted.');
+        } else {
+            $this->addFlash('error', 'Invalid CSRF token.');
+        }
+
+        return $this->redirectToRoute('investigation_domain_index');
+    }
 }

@@ -5,7 +5,6 @@ use App\Entity\Domain;
 use App\Entity\Report;
 use App\Repository\DomainRepository;
 use App\Repository\ReportRepository;
-use Symfony\Component\HttpKernel\Exception\NotAcceptableHttpException;
 
 class DomainService {
 
@@ -19,7 +18,7 @@ class DomainService {
         $domain = $this->extractDomain($text);
 
         if (!$domain)
-            throw new NotAcceptableHttpException("Invalid domain");
+            return null;
 
         $domain = $this->domainRepository->findSimilar($domain);
 

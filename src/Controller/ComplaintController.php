@@ -35,7 +35,9 @@ class ComplaintController extends AbstractController
             $element = $complaintForm->get('element');
             $report = $domainService->getReport($element->getData());
 
-            if($report->isSafe()){
+            if(!$report){
+                $element->addError(new FormError("Invalid format"));
+            }elseif($report->isSafe()){
                 $element->addError(new FormError("This is not a fraudulent element."));
             }else{
 
@@ -82,6 +84,8 @@ class ComplaintController extends AbstractController
                     'code' => $complaint->getCode()
                 ]);
             }
+
+            $addComplaintForm->addError(new FormError("Invalid format"));
         }
 
         return $this->render('complaint/show.html.twig', [

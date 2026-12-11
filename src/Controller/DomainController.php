@@ -30,7 +30,7 @@ class DomainController extends AbstractController
 
             $element = $newCheckForm->get('element');
             $report = $checkService->getReport($element->getData());
-            if (!$report->getDomain()) {
+            if (!$report) {
                 $element->addError(new FormError("Invalid format"));
             }else{
                 $request->getSession()->set(ComplaintController::SESSION_REPORT_VALUE, $report->getValue());

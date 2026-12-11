@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "config" as *;
+
 
 form {
 
@@ -12,7 +15,7 @@ form {
 
 
   .help-block {
-    color: transparentize($color-text, .5);
+    color: color.adjust($color-text, $alpha: -.5);
     font-style: italic;
     font-size: .8em;
     line-height: 1.4;

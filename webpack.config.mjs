@@ -1,4 +1,4 @@
-const Encore = require('@symfony/webpack-encore');
+import Encore from '@symfony/webpack-encore';
 
 // Manually configure the runtime environment if not already configured yet by the "encore" command.
 // It's useful when you use tools that rely on webpack.config.js file.
@@ -52,6 +52,11 @@ Encore
     // enables Sass/SCSS support
     .enableSassLoader()
 
+    // Encore 7 no longer minifies CSS unless a minifier is configured
+    .configureCssMinimizerPlugin((options, MinimizerPlugin) => {
+        options.minify = MinimizerPlugin.cssnanoMinify;
+    })
+
     // uncomment if you use TypeScript
     //.enableTypeScriptLoader()
 
@@ -66,4 +71,4 @@ Encore
     //.autoProvidejQuery()
 ;
 
-module.exports = Encore.getWebpackConfig();
+export default Encore.getWebpackConfig();

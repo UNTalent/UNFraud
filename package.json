@@ -1,14 +1,19 @@
 {
     "devDependencies": {
-        "@hotwired/stimulus": "^3.0.0",
-        "@symfony/stimulus-bridge": "^3.0.0",
-        "@symfony/webpack-encore": "^2.0.0",
-        "core-js": "^3.0.0",
-        "file-loader": "^6.2.0",
-        "regenerator-runtime": "^0.13.2",
-        "sass": "^1.53.0",
-        "sass-loader": "^12.6.0",
-        "webpack-notifier": "^1.6.0"
+        "@babel/core": "^8.0.0",
+        "@babel/preset-env": "^8.0.0",
+        "@hotwired/stimulus": "^3.2.2",
+        "@symfony/stimulus-bridge": "^4.0.0",
+        "@symfony/webpack-encore": "^7.2.1",
+        "core-js": "^3.51.0",
+        "cssnano": "^9.9.0",
+        "postcss": "^8.5.34",
+        "regenerator-runtime": "^0.14.1",
+        "sass": "^1.108.2",
+        "sass-loader": "^17.1.1",
+        "webpack": "^5.100.0",
+        "webpack-cli": "^6.0.1",
+        "webpack-notifier": "^1.17.0"
     },
     "license": "UNLICENSED",
     "private": true,

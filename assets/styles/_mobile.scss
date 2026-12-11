@@ -1,3 +1,5 @@
+@use "config" as *;
+
 
 @mixin width-tablet {
   @media screen and (max-width: $size-body*0.95) {

@@ -9,7 +9,7 @@ use App\Repository\DomainData\DnsRecordRepository;
 use App\Entity\DomainData\DnsRecord;
 use App\Repository\DomainRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -67,7 +67,7 @@ class InvestigationController extends AbstractController
             return $this->redirectToRoute('investigation_domain_index');
         }
 
-        return $this->renderForm('admin/investigation/domain_edit.html.twig', [
+        return $this->render('admin/investigation/domain_edit.html.twig', [
             'editForm' => $editForm,
             'domain' => $domain,
         ]);

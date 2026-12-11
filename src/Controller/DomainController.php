@@ -39,7 +39,7 @@ class DomainController extends AbstractController
             }
         }
 
-        return $this->renderForm('domain/search.html.twig', [
+        return $this->render('domain/search.html.twig', [
             'newCheckForm' => $newCheckForm,
             'reportCount' => $reportRepository->getTotalCount(),
             'notLegitReportCount' => $reportRepository->getNotLegitCount(),
@@ -52,7 +52,7 @@ class DomainController extends AbstractController
     #[Route('check/{host}', name: 'check')]
     public function check(Domain $domain, ReportRepository $reportRepository): Response
     {
-        return $this->renderForm('domain/show.html.twig', [
+        return $this->render('domain/show.html.twig', [
             'domain' => $domain,
             'reports' => $reportRepository->findByDomain($domain),
         ]);
@@ -63,7 +63,7 @@ class DomainController extends AbstractController
     public function recommend(AnalysisRepository $analysisRepository): Response
     {
         $analyses = $analysisRepository->findSafe();
-        return $this->renderForm('domain/recommend.html.twig', [
+        return $this->render('domain/recommend.html.twig', [
             'analyses' => $analyses,
         ]);
     }

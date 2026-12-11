@@ -1,3 +1,5 @@
+@use "sass:color";
+
 $color-primary: #00B4FF;
 $color-background: #123;
 $color-text: #fff;
@@ -5,7 +7,7 @@ $color-danger: #f00;
 
 $color-action-contrast: $color-background;
 $color-action: $color-primary;
-$color-action-active: lighten($color-primary, 10%);
+$color-action-active: color.adjust($color-primary, $lightness: 10%);
 
 $size-body: 40rem;
 

@@ -54,7 +54,7 @@ class ComplaintController extends AbstractController
             }
         }
 
-        return $this->renderForm('complaint/index.html.twig', [
+        return $this->render('complaint/index.html.twig', [
             'complaintForm' => $complaintForm,
         ]);
     }
@@ -84,7 +84,7 @@ class ComplaintController extends AbstractController
             }
         }
 
-        return $this->renderForm('complaint/show.html.twig', [
+        return $this->render('complaint/show.html.twig', [
             'addComplaintForm' => $addComplaintForm,
             'complaint' => $complaint,
         ]);

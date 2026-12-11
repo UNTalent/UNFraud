@@ -1,8 +1,12 @@
+@use "sass:color";
+@use "config" as *;
+@use "mobile" as *;
+
 .card {
   margin: $size-spacer-lg 0;
   padding: $size-spacer-lg;
   border-radius: $size-spacer-md;
-  border: 2px solid transparentize($color-text, .9);
+  border: 2px solid color.adjust($color-text, $alpha: -.9);
 
   & > *:first-child {
     margin-top: 0;

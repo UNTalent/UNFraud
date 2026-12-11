@@ -74,7 +74,11 @@ class ComplaintController extends AbstractController
         if ($addComplaintForm->isSubmitted() && $addComplaintForm->isValid()) {
 
             $report = $domainService->getReport($addComplaintForm->getData());
-            if($report){
+            if(!$report){
+                $addComplaintForm->addError(new FormError("Invalid format"));
+            }elseif($report->isSafe()){
+                $addComplaintForm->addError(new FormError("This is not a fraudulent element."));
+            }else{
                 $complaintReport = new ComplaintReport($complaint, $report);
                 $em->persist($complaintReport);
                 $em->flush();
@@ -84,8 +88,6 @@ class ComplaintController extends AbstractController
                     'code' => $complaint->getCode()
                 ]);
             }
-
-            $addComplaintForm->addError(new FormError("Invalid format"));
         }
 
         return $this->render('complaint/show.html.twig', [

@@ -18,6 +18,8 @@ use Symfony\Component\Routing\Annotation\Route;
 #[Route('/', name: 'app_domain_')]
 class DomainController extends AbstractController
 {
+    private const DOMAINS_PER_PAGE = 20;
+
     #[Route('/', name: 'search')]
     public function search(Request $request, DomainService $checkService,
                            DomainRepository $domainRepository, ReportRepository $reportRepository,
@@ -39,12 +41,25 @@ class DomainController extends AbstractController
             }
         }
 
+        $page = $request->query->getInt('page', 1);
+        if ($page < 1) {
+            throw $this->createNotFoundException();
+        }
+
+        $recentDomains = $domainRepository->findRecent($page, self::DOMAINS_PER_PAGE);
+        $pageCount = (int) ceil(count($recentDomains) / self::DOMAINS_PER_PAGE);
+        if ($page > 1 && $page > $pageCount) {
+            throw $this->createNotFoundException();
+        }
+
         return $this->render('domain/search.html.twig', [
             'newCheckForm' => $newCheckForm,
             'reportCount' => $reportRepository->getTotalCount(),
             'notLegitReportCount' => $reportRepository->getNotLegitCount(),
             'recentDangerousDomains' => $domainRepository->findRecentDangerous(),
-            'recentDomains' => $domainRepository->findRecent()
+            'recentDomains' => $recentDomains,
+            'page' => $page,
+            'pageCount' => $pageCount,
         ]);
     }
 

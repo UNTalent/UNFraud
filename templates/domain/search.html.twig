@@ -35,6 +35,18 @@
         </h2>
 
         {{ include('domain/_list.html.twig', {domains: recentDomains}) }}
+
+        {% if pageCount > 1 %}
+            <nav class="pagination" aria-label="Checked domains pages">
+                {% if page > 1 %}
+                    <a href="{{ path('app_domain_search', page > 2 ? {page: page - 1} : {}) }}" class="btn secondary" rel="prev">&larr; Previous</a>
+                {% endif %}
+                <span>Page {{ page }} of {{ pageCount }}</span>
+                {% if page < pageCount %}
+                    <a href="{{ path('app_domain_search', {page: page + 1}) }}" class="btn secondary" rel="next">Next &rarr;</a>
+                {% endif %}
+            </nav>
+        {% endif %}
     {% endif %}
 
 {% endblock %}

@@ -72,11 +72,15 @@ class DomainRepository extends ServiceEntityRepository
             ->getQuery()->getResult();
     }
 
-    public function findRecent()
+    public function findRecent(int $page = 1, int $perPage = 20): Paginator
     {
-        return $this->getActiveQueryBuilder()
+        $qb = $this->getActiveQueryBuilder()
             ->orderBy('domain.reportCount', 'DESC')
-            ->getQuery()->getResult();
+            ->addOrderBy('domain.host', 'ASC')
+            ->setFirstResult(($page - 1) * $perPage)
+            ->setMaxResults($perPage);
+
+        return new Paginator($qb->getQuery(), fetchJoinCollection: false);
     }
 
     public function findRecentDangerous()

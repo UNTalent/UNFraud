@@ -1,0 +1,22 @@
+# Per-IP limits on the endpoints that write to the database or query it for anyone.
+# Limits are generous because many users can share one IP (offices, NAT).
+framework:
+    rate_limiter:
+        # Source checks from the homepage form: each one stores a Report.
+        check:
+            policy: sliding_window
+            limit: 30
+            interval: '10 minutes'
+            lock_factory: null
+        # Creating a complaint or adding an element to one.
+        complaint:
+            policy: sliding_window
+            limit: 10
+            interval: '1 hour'
+            lock_factory: null
+        # Public API: read-only, but open to scripts.
+        api:
+            policy: sliding_window
+            limit: 60
+            interval: '1 minute'
+            lock_factory: null

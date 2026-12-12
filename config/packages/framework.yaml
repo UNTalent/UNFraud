@@ -6,6 +6,11 @@ framework:
     handle_all_throwables: true
     annotations: false
 
+    # The app runs behind Heroku's router: trust it so getClientIp() returns the visitor's IP
+    # (needed by the per-IP rate limiters). Set TRUSTED_PROXIES to an empty value when not behind a proxy.
+    trusted_proxies: '%env(TRUSTED_PROXIES)%'
+    trusted_headers: ['x-forwarded-for', 'x-forwarded-port', 'x-forwarded-proto']
+
     # Enables session support. Note that the session will ONLY be started if you read or write from it.
     # Remove or comment this section to explicitly disable session support.
     session:
